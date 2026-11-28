@@ -18,7 +18,7 @@ kotlin {
 dependencies {
     // 5.5+ requires compileSdk 37, which needs AGP 9; keep in step with the app.
     api("com.squareup.okhttp3:okhttp:5.4.0")
-    api("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
+    api("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
     testImplementation("junit:junit:4.13.2")
 }
 
