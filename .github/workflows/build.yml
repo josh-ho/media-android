@@ -21,6 +21,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Core tests (TLS pinning, setup codes, PKCS#12, ledger)
         run: ./gradlew --no-daemon :core:test
+      - name: Dependency report
+        run: ./gradlew --no-daemon -q :app:dependencies --configuration debugRuntimeClasspath > deps.txt; grep -n -E "1\.13\.0|1\.19\.0|1\.5\.0" deps.txt | head -40
       - name: Build the app and run Android lint
         run: ./gradlew --no-daemon :app:assembleDebug :app:lintDebug
       - name: Keep the debug APK and lint report
