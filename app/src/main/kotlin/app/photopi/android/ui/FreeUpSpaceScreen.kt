@@ -99,7 +99,8 @@ fun FreeUpSpaceScreen(onBack: () -> Unit) {
                     Graph.library.forEach(includeVideos = true, sinceSeconds = null) { item ->
                         if (item.takenAtMillis >= cutoff || (keepFavorites && item.favorite)) return@forEach
                         if (!ledger.isUploaded(item.key, item.size, item.modified)) return@forEach
-                        ledger.entry(item.key)?.let { candidates += item to it.sha }
+                        // Only exact originals: a copy without location data doesn't replace the photo.
+                        ledger.entry(item.key)?.takeIf { it.original }?.let { candidates += item to it.sha }
                     }
                     val api = Graph.engine.api() ?: error("not connected")
                     val present = api.verify(candidates.map { it.second })

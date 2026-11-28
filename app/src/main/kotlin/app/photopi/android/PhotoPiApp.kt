@@ -9,6 +9,8 @@ class PhotoPiApp : Application() {
     override fun onCreate() {
         super.onCreate()
         Graph.init(this)
+        // Videos opened from the Pi are deleted after viewing; also clear any left by a crash.
+        File(cacheDir, "play").deleteRecursively()
         Notifications.createChannels(this)
         BackupScheduler.schedule(this)
     }

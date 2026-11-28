@@ -13,8 +13,13 @@ import kotlin.math.pow
  * hashes are stored: no file names, no image data.
  */
 class UploadLedger(private val file: File) {
+    /**
+     * `original` is false if Android withheld the photo's location when it was
+     * read (no media-location permission): the Pi's copy then isn't the exact
+     * original, so it must never be offered for deletion from the phone.
+     */
     @Serializable
-    data class Entry(val sha: String, val size: Long, val modified: Long)
+    data class Entry(val sha: String, val size: Long, val modified: Long, val original: Boolean = true)
 
     @Serializable
     data class Failure(val count: Int, val nextAttempt: Long, val permanent: Boolean)
@@ -62,8 +67,8 @@ class UploadLedger(private val file: File) {
     fun entry(key: String): Entry? = uploaded[key]
 
     @Synchronized
-    fun markUploaded(key: String, sha: String, size: Long, modified: Long) {
-        uploaded[key] = Entry(sha, size, modified)
+    fun markUploaded(key: String, sha: String, size: Long, modified: Long, original: Boolean = true) {
+        uploaded[key] = Entry(sha, size, modified, original)
         failures.remove(key)
         dirty = true
     }

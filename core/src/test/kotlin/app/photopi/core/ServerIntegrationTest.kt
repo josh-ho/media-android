@@ -58,8 +58,16 @@ class ServerIntegrationTest {
         assertTrue(api.exists(sha))
         assertEquals(UploadResult.ALREADY_THERE, api.upload(sha, bytes.size.toLong(), null, "again.jpg", { bytes.inputStream() }))
 
+        // verify only reports files that passed the Pi's safety checks (asynchronous).
         val other = "0".repeat(64)
-        assertEquals(setOf(sha), api.verify(listOf(sha, other)))
+        var verified = emptySet<String>()
+        repeat(20) {
+            if (verified.isEmpty()) {
+                verified = api.verify(listOf(sha, other))
+                if (verified.isEmpty()) Thread.sleep(250)
+            }
+        }
+        assertEquals(setOf(sha), verified)
 
         // The Pi checks the bytes against the hash.
         val wrong = jpeg()

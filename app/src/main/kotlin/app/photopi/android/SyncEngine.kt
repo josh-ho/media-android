@@ -320,6 +320,7 @@ class SyncEngine(
                 ledger.recordFailure(item.key, UploadLedger.FailureKind.ITEM)
                 return Outcome.SKIP
             }
+            val original = library.hasOriginalAccess()
             val (sha, counted) = library.open(item).use { Hashing.sha256(it) }
             if (counted != size) { // still being written (e.g. a video recording)
                 ledger.recordFailure(item.key, UploadLedger.FailureKind.ITEM)
@@ -330,7 +331,7 @@ class SyncEngine(
                     progress(sent.toFloat() / size)
                 }.let { check(it == UploadResult.STORED || it == UploadResult.ALREADY_THERE) }
             }
-            ledger.markUploaded(item.key, sha, item.size, item.modified)
+            ledger.markUploaded(item.key, sha, item.size, item.modified, original)
             return Outcome.DONE
         } catch (e: ApiException) {
             return when (e) {
