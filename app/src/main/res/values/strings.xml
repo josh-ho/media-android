@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PhotoPi</string>
+    <string name="widget_name">Backup status</string>
+    <string name="widget_description">Your PhotoPi backup at a glance</string>
+</resources>

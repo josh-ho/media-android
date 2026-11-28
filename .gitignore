@@ -1,0 +1,14 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+.kotlin/
+# Secrets: device certificates and signing keys never belong in git.
+*.photopi
+*.p12
+*.jks
+*.keystore
+keystore.properties
