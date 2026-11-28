@@ -1,5 +1,6 @@
 package app.photopi.android
 
+import android.annotation.SuppressLint
 import android.app.Application
 import android.content.Context
 import app.photopi.core.UploadLedger
@@ -16,7 +17,8 @@ class PhotoPiApp : Application() {
     }
 }
 
-/** The app's long-lived objects (one per process). */
+/** The app's long-lived objects (one per process). They hold the Application context only, never an Activity. */
+@SuppressLint("StaticFieldLeak")
 object Graph {
     lateinit var context: Context
         private set
