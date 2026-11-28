@@ -13,7 +13,7 @@ buildscript {
     }
     dependencies {
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.21")
-        classpath("org.jetbrains.kotlin:kotlin-serialization:2.3.21")
+        classpath("org.jetbrains.kotlin:kotlin-serialization:2.4.21")
         classpath("org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.3.21")
         if (System.getenv("PHOTOPI_CORE_ONLY") == null) {
             classpath("com.android.tools.build:gradle:8.13.2")
