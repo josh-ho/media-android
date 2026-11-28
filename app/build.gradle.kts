@@ -59,6 +59,7 @@ android {
 
     lint {
         abortOnError = true
+        textReport = true
         checkReleaseBuilds = false
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi")
     }
