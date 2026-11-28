@@ -28,7 +28,7 @@ jobs:
         run: cat app/build/reports/lint-results-debug.txt 2>/dev/null || true
       - name: Keep the debug APK and lint report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: photopi-android-debug
           path: |
